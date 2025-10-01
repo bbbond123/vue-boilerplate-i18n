@@ -1,20 +1,10 @@
 <template>
   <div class="project-table-body-container">
     <div class="project-table-body-container__inner">
-      <ProjectItem
-        v-for="(projectItem, index) in projectList"
-        :key="index"
-        :dataset="projectItem"
-      />
-      <div
-        v-if="!projectList.length"
-        class="project-empty-box"
-      >
-        <img
-          src="@/assets/images/project-empty.svg"
-          alt="Empty"
-        >
-        <span>{{ _t('base.empty') }}</span>
+      <ProjectItem v-for="(projectItem, index) in projectList" :key="index" :dataset="projectItem" />
+      <div v-if="!projectList.length" class="project-empty-box">
+        <img src="@/assets/images/project-empty.svg" alt="Empty">
+        <span>{{ _t('无可用数据') }}</span>
       </div>
     </div>
   </div>
@@ -30,7 +20,7 @@ export default defineComponent({
   components: {
     ProjectItem
   },
-  setup () {
+  setup() {
     const projectStore = useProjectStore()
     const projectList = computed(() => projectStore.projectList)
     return {
@@ -63,11 +53,11 @@ export default defineComponent({
       flex-direction: column;
       padding-top: 171px;
 
-      & > img {
+      &>img {
         width: 140px;
       }
 
-      & > span {
+      &>span {
         font-size: 14px;
         line-height: 14px;
         color: #606266;

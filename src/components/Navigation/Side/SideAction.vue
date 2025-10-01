@@ -1,11 +1,7 @@
 <template>
   <div class="side-action-container">
     <ul class="action-list">
-      <li
-        v-for="item in 3"
-        :key="item"
-        class="action-item"
-      >
+      <li v-for="item in 3" :key="item" class="action-item">
         Action {{ item }}
       </li>
     </ul>
@@ -20,15 +16,15 @@ export default defineComponent({
   emits: [
     'click'
   ],
-  setup () {
+  setup() {
     const { proxy } = useCurrentInstance()
     const localeInject = useI18n()
 
-    function handleClick () {
+    function handleClick() {
       proxy.$emit('click')
     }
 
-    const title = computed(() => localeInject.t('base.systemTitle'))
+    const title = computed(() => localeInject.t('i18n 启动项目'))
 
     return {
       title,

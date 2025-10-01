@@ -1,33 +1,17 @@
 <template>
-  <router-link
-    :to="`${$route.params.locale ? '/' + $route.params.locale + '/' : '/'}result/${dataset.id}/overview`"
-  >
+  <router-link :to="`${$route.params.locale ? '/' + $route.params.locale + '/' : '/'}result/${dataset.id}/overview`">
     <ul class="project-item-container">
-      <li
-        style="flex: 1; min-width: 0;"
-      >
+      <li style="flex: 1; min-width: 0;">
         <div class="project-item__name">
           <div class="project-item__name-left">
-            <IconFont
-              icon="iconfile"
-            />
+            <IconFont icon="iconfile" />
           </div>
           <div class="project-item__name-desc">
             <div class="project-item__name-desc__corpname">
-              <span
-                class="project-item__name-desc__corpname-maintext text_nowrap"
-              >{{ dataset.corpName }}</span>
-              <span
-                @click.prevent
-              >
-                <TooltipCustom
-                  v-if="dataset.notes"
-                  :content="dataset.notes"
-                >
-                  <IconFont
-                    icon="iconhelp"
-                    class="corpname-notes"
-                  />
+              <span class="project-item__name-desc__corpname-maintext text_nowrap">{{ dataset.corpName }}</span>
+              <span @click.prevent>
+                <TooltipCustom v-if="dataset.notes" :content="dataset.notes">
+                  <IconFont icon="iconhelp" class="corpname-notes" />
                 </TooltipCustom>
               </span>
             </div>
@@ -38,32 +22,19 @@
         </div>
       </li>
 
-      <li
-        style="width: 18.5%; flex: initial;"
-        class="text_nowrap"
-      >
+      <li style="width: 18.5%; flex: initial;" class="text_nowrap">
         {{ dataset.createTime }}
       </li>
-      <li
-        class="project-item-action text_nowrap"
-        :class="{
-          active: dataset.isPublished,
-          loading: isLoading
-        }"
-        @click.prevent="handlePublish(dataset.id)"
-      >
+      <li class="project-item-action text_nowrap" :class="{
+        active: dataset.isPublished,
+        loading: isLoading
+      }" @click.prevent="handlePublish(dataset.id)">
         <span class="project-item-action__icon">
-          <IconFont
-            v-if="!isLoading"
-            :icon="getActionIcon"
-          />
-          <Loading
-            v-else
-            class="transform-rotate360"
-          />
+          <IconFont v-if="!isLoading" :icon="getActionIcon" />
+          <Loading v-else class="transform-rotate360" />
         </span>
         <span class="project-item-action__status">
-          {{ dataset.isPublished ? _t('project.stop') : _t('project.publish') }}
+          {{ dataset.isPublished ? _t('停止') : _t('发布') }}
         </span>
       </li>
     </ul>
@@ -89,7 +60,7 @@ defineOptions({
 const props = defineProps({
   dataset: {
     type: Object as PropType<ProjectDetailProps>,
-    default () {
+    default() {
       return {
         corpName: '',
         createTime: '',
@@ -112,7 +83,7 @@ const getActionIcon = computed(() => {
     : 'iconplay'
 })
 
-async function handlePublish (projectId) {
+async function handlePublish(projectId) {
   if (isLoading.value) return
 
   isLoading.value = true
@@ -134,11 +105,11 @@ async function handlePublish (projectId) {
 
   if (props.dataset.isPublished) {
     ElMessage.info(
-      localeInject.t('project.publishingStop')
+      localeInject.t('停止发布')
     )
   } else {
     ElMessage.success(
-      localeInject.t('project.publishedSuccessfully')
+      localeInject.t('发布成功')
     )
   }
 
@@ -182,7 +153,7 @@ async function handlePublish (projectId) {
       background-color: #ecf3ff;
       margin-right: 16px;
 
-      & > svg {
+      &>svg {
         width: 20px;
         font-size: 20px;
         color: $color-primary;
@@ -231,7 +202,7 @@ async function handlePublish (projectId) {
     .project-item-action__icon {
       width: 20px;
 
-      & > svg {
+      &>svg {
         width: 100%;
         font-size: 20px;
       }

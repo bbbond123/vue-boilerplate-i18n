@@ -12,5 +12,9 @@
 		"eslint.autoFixOnSave": "explicit",
 		"source.fixAll.stylelint": "explicit"
 	},
-	"files.autoSaveDelay": 500
+	"files.autoSaveDelay": 500,
+	"i18n-ally.localesPaths": [
+		"src/locales",
+		"src/locales/lang"
+	]
 }

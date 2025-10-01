@@ -1,20 +1,11 @@
 <template>
-  <el-dropdown
-    class="navigation-avatar"
-    trigger="hover"
-  >
+  <el-dropdown class="navigation-avatar" trigger="hover">
     <div style="outline: none; padding: 0 12px;">
-      <img
-        src="@/assets/images/navigation-avatar.webp"
-      >
+      <img src="@/assets/images/navigation-avatar.webp">
     </div>
     <template #dropdown>
       <el-dropdown-menu>
-        <el-dropdown-item
-          v-for="(cmdItem, index) in commandList"
-          :key="index"
-          @click="handleCommand(cmdItem)"
-        >
+        <el-dropdown-item v-for="(cmdItem, index) in commandList" :key="index" @click="handleCommand(cmdItem)">
           <div class="navigation-avatar__dropdown-command">
             <el-icon>
               <component :is="cmdItem.icon" />
@@ -38,13 +29,13 @@ export default defineComponent({
   components: {
     SwitchButton
   },
-  setup () {
+  setup() {
     const router = useRouter()
     const route = useRoute()
     const localeInject = useI18n()
     const commandList = computed(() => [
       {
-        label: localeInject.t('login.signout'),
+        label: localeInject.t('退出登录'),
         icon: 'switch-button',
         click: () => {
           Cookie.remove('token')

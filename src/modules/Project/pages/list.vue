@@ -1,40 +1,25 @@
 <template>
   <LayoutArea>
     <template #top>
-      <NavigationNavBar
-        :fixed="false"
-      >
+      <NavigationNavBar :fixed="false">
         <NavigationSideLogo />
       </NavigationNavBar>
     </template>
 
     <template #side>
-      <LayoutSection :title="_t('project.manageTitle')">
-        <el-button
-          type="primary"
-          class="create-action"
-          @click="handleCreateProject()"
-        >
-          <IconFont
-            icon="iconestablish"
-          />
-          {{ _t('project.create') }}
+      <LayoutSection :title="_t('项目管理')">
+        <el-button type="primary" class="create-action" @click="handleCreateProject()">
+          <IconFont icon="iconestablish" />
+          {{ _t('创建项目') }}
         </el-button>
       </LayoutSection>
     </template>
 
     <template #content>
-      <LayoutSection
-        has-divider
-        flex-content
-      >
+      <LayoutSection has-divider flex-content>
         <template #head>
-          <el-date-picker
-            v-model="testI18nDate"
-            :start-placeholder="_t('base.i18nTest')"
-            :end-placeholder="_t('base.i18nTest')"
-            type="datetimerange"
-          />
+          <el-date-picker v-model="testI18nDate" :start-placeholder="_t('测试国际化')" :end-placeholder="_t('测试国际化')"
+            type="datetimerange" />
         </template>
 
         <ProjectTableHeader />
@@ -67,12 +52,12 @@ export default defineComponent({
     ProjectTableBody
   },
   // https://github.com/vuejs/vue-next/issues/3649
-  setup () {
+  setup() {
     const { proxy } = useCurrentInstance()
     const projectStore = useProjectStore()
     const localeInject = useI18n()
 
-    function handleCreateProject () {
+    function handleCreateProject() {
       const formData = reactive({
         name: '',
         corpName: '',
@@ -80,7 +65,7 @@ export default defineComponent({
       })
 
       proxy.$ModalDialog({
-        title: localeInject.t('project.create'),
+        title: localeInject.t('创建项目'),
         top: '10vh',
         width: '70vw',
         showClose: true,
@@ -90,7 +75,7 @@ export default defineComponent({
           data: formData,
           component: ProjectForm
         },
-        async onConfirm (instance, context) {
+        async onConfirm(instance, context) {
           const isValid = await instance.validateRules()
           if (!isValid) return Promise.reject(new Error('error'))
 
@@ -107,7 +92,7 @@ export default defineComponent({
         }
       })
     }
-    function handleSelectSearch (name?: string) {
+    function handleSelectSearch(name?: string) {
       console.log('搜索项目名: ', name)
       projectStore.getProjectList({
         kw: name

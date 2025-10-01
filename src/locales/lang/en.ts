@@ -1,41 +1,31 @@
-import { systemTitle } from '@/locales/data'
-
 /* English namespaced */
 export default {
-  base: {
-    systemTitle,
-    goback: 'Back to the previous page',
-    empty: 'No data available',
-    i18nTest: 'Test internationalization',
-    pleaseInput: 'Please Input'
-  },
-  login: {
-    hydl: 'Hi, Welcome',
-    signin: 'Sign In',
-    username: 'Username',
-    email: 'Email',
-    pwd: 'Password',
-    fgtpwd: 'Forgot password',
-    plsemail: 'Please enter a email',
-    plscurrentemail: 'Please enter the correct email',
-    plspwd: 'Please enter a password',
-    signout: 'Sign out',
-    logingSuccess: 'Successful'
-  },
-  project: {
-    manageTitle: 'Project management',
-    create: 'New Project',
-    name: 'Project Name',
-    corpName: 'Corporation Name',
-    notes: 'Remark',
-    createDate: 'Create date',
-    state: 'State',
-    publish: 'Publish',
-    stop: 'Stop',
-    publishedSuccessfully: 'Published Successfully',
-    publishingStop: 'Stop Publishing'
-  },
-  result: {
-    title: 'Project details'
-  }
+  'i18n 启动项目': 'Boilerplate i18n',
+  返回: 'Back to the previous page',
+  无可用数据: 'No data available',
+  测试国际化: 'Test internationalization',
+  请输入: 'Please Input',
+  欢迎登录: 'Hi, Welcome',
+  登录: 'Sign In',
+  用户名: 'Username',
+  邮箱: 'Email',
+  密码: 'Password',
+  忘记密码: 'Forgot password',
+  请填写邮箱: 'Please enter a email',
+  请输入正确的邮箱地址: 'Please enter the correct email',
+  请填写密码: 'Please enter a password',
+  退出登录: 'Sign out',
+  登录成功: 'Successful',
+  项目管理: 'Project management',
+  创建项目: 'New Project',
+  项目名称: 'Project Name',
+  公司名称: 'Corporation Name',
+  备注: 'Remark',
+  创建日期: 'Create date',
+  状态: 'State',
+  发布: 'Publish',
+  停止: 'Stop',
+  发布成功: 'Published Successfully',
+  停止发布: 'Stop Publishing',
+  项目详情: 'Project details'
 }

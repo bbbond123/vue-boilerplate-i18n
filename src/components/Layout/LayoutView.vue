@@ -1,19 +1,12 @@
 <template>
   <LayoutArea>
     <template #top>
-      <NavigationNavBar
-        :fixed="false"
-      >
-        <NavigationSideGoBack
-          :title="_t('base.goback')"
-        />
+      <NavigationNavBar :fixed="false">
+        <NavigationSideGoBack :title="_t('返回')" />
       </NavigationNavBar>
     </template>
     <template #side>
-      <LayoutSection
-        has-divider
-        :title="_t('result.title')"
-      >
+      <LayoutSection has-divider :title="_t('项目详情')">
         <ul>
           <li>111</li>
           <li>222</li>
@@ -38,7 +31,7 @@ export default defineComponent({
     NavigationNavBar,
     NavigationSideGoBack
   },
-  setup () {
+  setup() {
     const router = useRouter()
 
     return {
@@ -48,5 +41,4 @@ export default defineComponent({
 
 </script>
 
-<style lang="scss" scoped>
-</style>
+<style lang="scss" scoped></style>

@@ -1,23 +1,17 @@
 <template>
-  <div
-    class="user-account-login"
-    :class="[
-      'bgimage-images-logo-background-jpg',
-      'bg-no-repeat bg-cover'
-    ]"
-  >
+  <div class="user-account-login" :class="[
+    'bgimage-images-logo-background-jpg',
+    'bg-no-repeat bg-cover'
+  ]">
     <div class="user-account-nav">
       <div class="nav-left">
-        <div
-          class="nav-logo"
-          :class="[
-            'bgimage-images-i18n-svg',
-            'bg-no-repeat bg-contain bg-center',
-          ]"
-        ></div>
+        <div class="nav-logo" :class="[
+          'bgimage-images-i18n-svg',
+          'bg-no-repeat bg-contain bg-center',
+        ]"></div>
         <div class="nav-circle"></div>
         <div class="nav-title">
-          {{ _t('base.systemTitle') }}
+          {{ _t('i18n 启动项目') }}
         </div>
       </div>
       <div class="nav-right">
@@ -25,18 +19,9 @@
       </div>
     </div>
     <div class="user-account-body">
-      <UserAccountContainerLayout
-        v-bind="configLogin"
-        :form-data="formData"
-        @on-submit="onSubmit"
-      >
-        <template
-          #titleIcon
-        >
-          <img
-            src="@/assets/images/pinia.svg"
-            alt=""
-          >
+      <UserAccountContainerLayout v-bind="configLogin" :form-data="formData" @on-submit="onSubmit">
+        <template #titleIcon>
+          <img src="@/assets/images/pinia.svg" alt="">
           <!-- <el-icon>
             <Promotion />
           </el-icon> -->
@@ -66,7 +51,7 @@ export default defineComponent({
     Promotion,
     Translations
   },
-  setup () {
+  setup() {
     const { proxy } = useCurrentInstance()
 
     const userAccountStore = useUserAccountStore()
@@ -85,7 +70,7 @@ export default defineComponent({
 
     const configLogin = computed(() => {
       return {
-        title: localeInject.t('login.hydl'),
+        title: localeInject.t('欢迎登录'),
         actionList: [
           {
             attrs: {
@@ -93,9 +78,9 @@ export default defineComponent({
               loading: isLoading.value,
               size: 'large'
             },
-            text: localeInject.t('login.signin'),
+            text: localeInject.t('登录'),
             on: {
-              click (refForm: any) {
+              click(refForm: any) {
                 onSubmit(refForm)
               }
             }
@@ -106,61 +91,61 @@ export default defineComponent({
             attrs: {
               prop: 'email',
               error: inputErrorEmail.value,
-              rules () {
+              rules() {
                 return [
                   proxy.getRequiredRules({
                     trigger: 'change',
-                    message: localeInject.t('login.plsemail')
+                    message: localeInject.t('请填写邮箱')
                   }), proxy.getValidatorRules('', 'blur', {
                     type: 'email',
-                    message: localeInject.t('login.plscurrentemail')
+                    message: localeInject.t('请输入正确的邮箱地址')
                   })
                 ]
               }
             },
-            label: localeInject.t('login.email'),
+            label: localeInject.t('邮箱'),
             prefixIcon: h('span', {
               class: 'text-16px i-ic:baseline-mail-lock'
             }),
-            placeholder: localeInject.t('login.plsemail')
+            placeholder: localeInject.t('请填写邮箱')
           },
           {
             attrs: {
               prop: 'password',
               error: inputErrorPassword.value,
-              rules () {
+              rules() {
                 return proxy.getRequiredRules({
                   trigger: 'change',
-                  message: localeInject.t('login.plspwd')
+                  message: localeInject.t('请填写密码')
                 })
               }
             },
             link: {
-              text: `${ localeInject.t('login.fgtpwd') }?`,
-              click () {
-                console.log(proxy, localeInject.t('login.fgtpwd'))
+              text: `${ localeInject.t('忘记密码') }?`,
+              click() {
+                console.log(proxy, localeInject.t('忘记密码'))
                 ElMessage({
                   type: 'success',
-                  message: localeInject.t('login.fgtpwd')
+                  message: localeInject.t('忘记密码')
                 })
               }
             },
             type: 'password',
-            label: localeInject.t('login.pwd'),
+            label: localeInject.t('密码'),
             prefixIcon: h('span', {
               class: 'text-16px i-ri:lock-password-fill'
             }),
-            placeholder: localeInject.t('login.plspwd')
+            placeholder: localeInject.t('请填写密码')
           }
         ]
       }
     })
 
-    function setLoading (loading = false) {
+    function setLoading(loading = false) {
       isLoading.value = loading
     }
 
-    function onSubmit (refForm: any) {
+    function onSubmit(refForm: any) {
       if (isLoading.value) return
 
       refForm.validate(async (valid: boolean) => {
@@ -183,10 +168,10 @@ export default defineComponent({
           .then(() => {
             ElMessage({
               type: 'success',
-              message: localeInject.t('login.logingSuccess')
+              message: localeInject.t('登录成功')
             })
           })
-          .catch(() => {})
+          .catch(() => { })
       })
     }
 
@@ -267,7 +252,7 @@ export default defineComponent({
   }
 }
 
-@media screen and (width <= 600px) {
+@media screen and (width <=600px) {
 
   .user-account-container-layout {
     justify-content: center;

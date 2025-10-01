@@ -1,15 +1,7 @@
 <template>
-  <div
-    class="side-logo-container"
-  >
-    <router-link
-      :to="`/${$route.params.locale || ''}`"
-    >
-      <img
-        class="side-logo-img"
-        src="@/assets/images/i18n.svg"
-        alt="商标"
-      >
+  <div class="side-logo-container">
+    <router-link :to="`/${$route.params.locale || ''}`">
+      <img class="side-logo-img" src="@/assets/images/i18n.svg" alt="商标">
       <h1 class="side-logo-title">
         {{ title }}
       </h1>
@@ -22,10 +14,10 @@ import { useI18n } from 'vue-i18n'
 
 export default defineComponent({
   name: 'NavigationSideLogo',
-  setup () {
+  setup() {
     const localeInject = useI18n()
 
-    const title = computed(() => localeInject.t('base.systemTitle'))
+    const title = computed(() => localeInject.t('i18n 启动项目'))
 
     return {
       title
@@ -39,7 +31,7 @@ export default defineComponent({
   height: 100%;
   white-space: nowrap;
 
-  & > a {
+  &>a {
     display: flex;
     align-items: center;
     height: 100%;

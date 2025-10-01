@@ -1,11 +1,7 @@
 <template>
   <ul class="project-table-header-container">
-    <li
-      v-for="(headItem, index) in list"
-      :key="index"
-      :style="getHeadItem(headItem)"
-      class="project-table-header-container__head-item"
-    >
+    <li v-for="(headItem, index) in list" :key="index" :style="getHeadItem(headItem)"
+      class="project-table-header-container__head-item">
       {{ headItem.name }}
     </li>
   </ul>
@@ -16,24 +12,24 @@ import { useI18n } from 'vue-i18n'
 
 export default defineComponent({
   name: 'ProjectTableHeader',
-  setup () {
+  setup() {
     const localeInject = useI18n()
 
     const list = computed(() => [
       {
-        name: localeInject.t('project.name')
+        name: localeInject.t('项目名称')
       },
       {
-        name: localeInject.t('project.createDate'),
+        name: localeInject.t('创建日期'),
         width: '18%'
       },
       {
-        name: localeInject.t('project.state'),
+        name: localeInject.t('状态'),
         width: '19%'
       }
     ])
 
-    function getHeadItem (head) {
+    function getHeadItem(head) {
       return {
         width: head.width,
         flex: head.width
@@ -60,7 +56,6 @@ export default defineComponent({
   line-height: 20px;
   color: #909399;
 
-  .project-table-header-container__head-item {
-  }
+  .project-table-header-container__head-item {}
 }
 </style>
